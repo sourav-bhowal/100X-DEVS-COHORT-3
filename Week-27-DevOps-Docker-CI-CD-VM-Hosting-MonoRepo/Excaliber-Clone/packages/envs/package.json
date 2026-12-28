@@ -1,0 +1,19 @@
+{
+  "name": "@repo/envs",
+  "version": "1.0.0",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "exports": {
+    "./config": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*"
+  },
+  "dependencies": {
+    "@types/dotenv": "^8.2.3",
+    "@types/node": "^22.13.4",
+    "dotenv": "^16.4.7"
+  }
+}

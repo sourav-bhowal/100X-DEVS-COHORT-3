@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  mongodb-server:
+    image: mongo:latest
+    container_name: uber-mongo
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_USER}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASS}
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./uber-mongo-data:/data/db
+    networks:
+      - uber-network
+
+  backend-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uber-backend
+    ports:
+      - "5000:5000"
+    env_file: .env
+    depends_on:
+      - mongodb-server
+    networks:
+      - uber-network
+
+networks:
+  uber-network:
+    driver: bridge
+
+volumes:
+  uber-mongo-data:
+    driver: local

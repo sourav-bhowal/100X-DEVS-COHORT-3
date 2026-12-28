@@ -1,0 +1,5 @@
+{
+    "yaml.schemas": {
+        "kubernetes://schema/v1%40persistentvolumeclaim": "file:///d%3A/ALL%20PROJECTS/100X%20DEVS%20COHORT/Week-36.2-DevOps-k8s-PV%20%26%20PVC/pv.yml"
+    }
+}

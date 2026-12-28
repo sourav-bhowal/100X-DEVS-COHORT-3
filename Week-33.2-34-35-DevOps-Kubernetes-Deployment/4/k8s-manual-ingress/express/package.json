@@ -1,0 +1,23 @@
+{
+  "name": "express",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/pg": "^8.11.12",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.14.1"
+  },
+  "scripts": {
+    "dev": "bun run index.ts",
+    "docker:publish": "docker build -t souravbhowal/k8-backend:v1 --platform linux/amd64 . && docker push souravbhowal/k8-backend:v1"
+  }
+}

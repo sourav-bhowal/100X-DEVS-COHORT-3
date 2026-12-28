@@ -1,0 +1,42 @@
+# Create a "namespace" for the backend team
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backend-team # This namespace is used to isolate resources for the backend team
+---
+# Create a "deployment" for the backend application
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: backend-team # This deployment is created in the backend-team namespace
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend # This label is used to identify the pods managed by this deployment
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: souravbhowal/k8-backend:v1
+          ports:
+            - containerPort: 3000
+---
+# Create a "service" for the backend application
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: backend-team # This service is created in the same namespace as the deployment
+spec:
+  selector:
+    app: backend # This label is used to route traffic to the correct pods
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+  type: ClusterIP # This service type is used to expose the service within the cluster only

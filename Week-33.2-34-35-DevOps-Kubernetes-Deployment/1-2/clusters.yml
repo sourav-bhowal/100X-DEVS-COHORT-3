@@ -1,0 +1,9 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+- role: worker
+- role: worker
+
+# This is a simple Cluster manifest that defines a cluster with one control plane node and two worker nodes.
+# Cluster - It is a set of nodes that run containerized applications. A cluster consists of one or more nodes, which can be physical or virtual machines. Clusters are used to run and manage containerized applications at scale. Kubernetes manages the cluster and ensures that the desired state of the applications is maintained.

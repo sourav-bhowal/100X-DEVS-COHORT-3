@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx-replicaset
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+
+# ReplicaSet manages Pods
+# This is a simple ReplicaSet manifest that defines a ReplicaSet running the nginx image.
+# Replicate Set - It is a set of pods with the same configuration. It ensures that a specified number of pod replicas are running at any given time. If a pod fails, the ReplicaSet will create a new one to replace it. It is used to maintain a stable set of replica Pods running at any given time.

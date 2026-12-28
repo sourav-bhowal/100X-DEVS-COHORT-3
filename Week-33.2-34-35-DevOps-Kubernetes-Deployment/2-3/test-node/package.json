@@ -1,0 +1,26 @@
+{
+  "name": "test-node",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "prisma": "^6.6.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.6.0",
+    "@types/express": "^5.0.1",
+    "express": "^5.1.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "lint": "eslint . --ext .ts",
+    "test": "bun test",
+    "generate:db": "bunx prisma generate",
+    "start": "bun run index.ts",
+    "docker:publish": "docker build -t souravbhowal/kubtestapp:v1 --platform linux/amd64 . && docker push souravbhowal/kubtestapp:v1"
+  }
+}

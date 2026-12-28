@@ -1,0 +1,43 @@
+# Name of the workflow
+name: Deploy to development
+
+# When the workflow should be triggered
+on:
+  # Trigger the workflow on push request to the main branch
+  push:
+    branches: [main]
+
+# Jobs that will be executed
+jobs:
+  # Job to deploy everything to the development cluster
+  redeploy_everything:
+    # Name of the runner
+    runs-on: ubuntu-latest
+    # Name of the job
+    name: Deploying everything to the development cluster
+    # Steps that will be executed
+    steps:
+      # First step to checkout the code from the repository
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+      # Second step to verify the SSH host and add it to the known hosts
+      - name: Verify SSH Host
+        run: |
+          mkdir -p ~/.ssh 
+          ssh-keyscan -H 172.232.105.165 >> ~/.ssh/known_hosts
+      # Third step to execute the deployment script
+      - name: Execute Deployment
+        run: |
+          ssh -T root@172.232.105.165 << 'EOF'
+            export NVM_DIR="/root/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+            export PATH="$NVM_DIR/versions/node/v22.13.1/bin:$PATH"
+            cd Week-24.4-DevOps-MonoRepo-CI-CD-Certification/
+            git pull origin main
+            pnpm install
+            pnpm run build
+            pm2 restart fe-server http-server ws-server
+          EOF

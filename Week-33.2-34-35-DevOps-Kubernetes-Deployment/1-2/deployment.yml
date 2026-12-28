@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: mongo:latest
+        ports:
+          - containerPort: 80
+
+# Deployment manages ReplicaSet
+# This is a simple Deployment manifest that defines a Deployment running the nginx image.
+# Deployment - It is a higher-level abstraction that manages ReplicaSets and provides declarative updates to Pods. It allows you to define the desired state of your application, and the Deployment controller will ensure that the current state matches the desired state. Deployments are used for rolling updates, rollbacks, and scaling applications.

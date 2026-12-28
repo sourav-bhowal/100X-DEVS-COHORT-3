@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s # How frequently to scrape targets or metrics
+
+scrape_configs:
+  - job_name: "nodejs-app"
+    static_configs:
+      - targets: ["node-app:3000"] # Target to scrape or server to scrape

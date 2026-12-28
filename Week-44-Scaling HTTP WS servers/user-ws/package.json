@@ -1,0 +1,21 @@
+{
+  "name": "user-ws",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@types/ws": "^8.18.1",
+    "ws": "^8.18.3"
+  },
+  "scripts": {
+    "start:8080": "PORT=8080 bun --hot run index.ts",
+    "start:8081": "PORT=8081 bun --hot run index.ts",
+    "start:8082": "PORT=8082 bun --hot run index.ts"
+  }
+}
